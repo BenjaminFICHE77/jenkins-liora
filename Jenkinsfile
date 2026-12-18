@@ -65,7 +65,7 @@ stages {
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace dev
       sh """
-        export KUBECONFIG=KUBE_CONFIG
+        cat $KUBECONFIG > ~/.kube/config
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace dev
       """
@@ -74,20 +74,21 @@ stages {
   }
   stage('Deploy Staging'){
     environment {
-    KUBE_CONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+    KUBECONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
     }
     steps {
       script {
             //   rm -Rf ~/.kube/
     //   mkdir ~/.kube/
     //   ls
-    //   cat $KUBE_CONFIG > ~/.kube/config
+    //   cat $KUBECONFIG > ~/.kube/config
     //   cp fastapi/values.yaml values.yml
     //   cat values.yml
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace staging
+        //export KUBECONFIG=KUBE_CONFIG
       sh """
-        export KUBECONFIG=KUBE_CONFIG
+        cat $KUBECONFIG > ~/.kube/config
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace staging
       """
@@ -114,7 +115,7 @@ stages {
         //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
         //   helm upgrade --install app fastapi --values=values.yml --namespace prod
           sh """
-            export KUBECONFIG=KUBE_CONFIG
+            cat $KUBECONFIG > ~/.kube/config
             sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
             helm upgrade --install app fastapi --namespace prod
           """
