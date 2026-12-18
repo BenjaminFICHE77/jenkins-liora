@@ -65,7 +65,7 @@ stages {
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace dev
       sh '''
-        sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
+        sed -i "s/\(tag: *\"\)[^\"]*\"/\1${DOCKER_TAG}\"/" fastapi/values.yaml
         helm upgrade --install app fastapi --namespace dev
       '''
       }
@@ -86,7 +86,7 @@ stages {
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace staging
       sh '''
-        sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
+        sed -i "s/\(tag: *\"\)[^\"]*\"/\1${DOCKER_TAG}\"/" fastapi/values.yaml
         helm upgrade --install app fastapi --namespace staging
       '''
       }
@@ -112,7 +112,7 @@ stages {
         //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
         //   helm upgrade --install app fastapi --values=values.yml --namespace prod
           sh '''
-            sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
+            sed -i "s/\(tag: *\"\)[^\"]*\"/\1${DOCKER_TAG}\"/" fastapi/values.yaml
             helm upgrade --install app fastapi --namespace prod
           '''
         }
