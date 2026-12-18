@@ -68,7 +68,6 @@ stages {
         rm -Rf ~/.kube/
         mkdir ~/.kube/
         cat $KUBECONFIG > ~/.kube/config
-        cat ~/.kube/config
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace dev
       """
@@ -77,7 +76,7 @@ stages {
   }
   stage('Deploy Staging'){
     environment {
-    KUBECONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+    KUBECONFIG = credentials("Kub_Config") // we retrieve  kubeconfig from secret file called config saved on jenkins
     }
     steps {
       script {
@@ -91,9 +90,6 @@ stages {
     //   helm upgrade --install app fastapi --values=values.yml --namespace staging
         //export KUBECONFIG=KUBE_CONFIG
       sh """
-        rm -Rf ~/.kube/
-        mkdir ~/.kube/
-        cat $KUBECONFIG > ~/.kube/config
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace staging
       """
@@ -102,7 +98,7 @@ stages {
   }
   stage('Deploy Prod'){
     environment {
-      KUBECONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+      KUBECONFIG = credentials("Kub_Config") // we retrieve  kubeconfig from secret file called config saved on jenkins
       }
       steps {
         // Create an Approval Button with a timeout of 15minutes.
