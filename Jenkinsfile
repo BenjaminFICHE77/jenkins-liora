@@ -29,6 +29,8 @@ stages {
       script {
       sh '''
         curl localhost
+        sleep 3
+        docker rm -f jenkins
       '''
       }
     }
