@@ -86,7 +86,7 @@ stages {
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace staging
       sh '''
-        sed -i "s/\(tag: *\"\)[^\"]*\"/\1${DOCKER_TAG}\"/" fastapi/values.yaml
+        sh 'sed -i "s+tag:.*+tag: \\"${DOCKER_TAG}\\"+g" values.yml'
         helm upgrade --install app fastapi --namespace staging
       '''
       }
