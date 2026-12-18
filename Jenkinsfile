@@ -56,18 +56,7 @@ stages {
     }
     steps {
       script {
-    //   rm -Rf ~/.kube/
-    //   mkdir ~/.kube/
-    //   ls
-    //   cat $KUBE_CONFIG > ~/.kube/config
-    //   cp fastapi/values.yaml values.yml
-    //   cat values.yml
-    //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
-    //   helm upgrade --install app fastapi --values=values.yml --namespace dev
       sh """
-        rm -Rf ~/.kube/
-        mkdir ~/.kube/
-        cat $KUBECONFIG > ~/.kube/config
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace dev
       """
@@ -80,15 +69,6 @@ stages {
     }
     steps {
       script {
-            //   rm -Rf ~/.kube/
-    //   mkdir ~/.kube/
-    //   ls
-    //   cat $KUBECONFIG > ~/.kube/config
-    //   cp fastapi/values.yaml values.yml
-    //   cat values.yml
-    //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
-    //   helm upgrade --install app fastapi --values=values.yml --namespace staging
-        //export KUBECONFIG=KUBE_CONFIG
       sh """
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace staging
@@ -107,18 +87,7 @@ stages {
           input message: 'Do you want to deploy in production ?', ok: 'Yes'
         }
         script {
-        //   rm -Rf ~/.kube/
-        //   mkdir ~/.kube/
-        //   ls
-        //   cat $KUBE_CONFIG > ~/.kube/config
-        //   cp fastapi/values.yaml values.yml
-        //   cat values.yml
-        //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
-        //   helm upgrade --install app fastapi --values=values.yml --namespace prod
           sh """
-            rm -Rf ~/.kube/
-            mkdir ~/.kube/
-            cat $KUBECONFIG > ~/.kube/config
             sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
             helm upgrade --install app fastapi --namespace prod
           """
