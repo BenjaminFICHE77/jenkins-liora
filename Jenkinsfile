@@ -65,6 +65,7 @@ stages {
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace dev
       sh """
+        echo $KUBECONFIG
         rm -Rf ~/.kube/
         mkdir ~/.kube/
         cat $KUBECONFIG > ~/.kube/config
