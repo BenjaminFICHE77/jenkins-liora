@@ -52,19 +52,20 @@ stages {
   }
   stage('Deploy Dev'){
     environment {
-    KUBECONFIG = credentials("Kub_Config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+    KUBE_CONFIG = credentials("Kub_Config") // we retrieve  kubeconfig from secret file called config saved on jenkins
     }
     steps {
       script {
     //   rm -Rf ~/.kube/
     //   mkdir ~/.kube/
     //   ls
-    //   cat $KUBECONFIG > ~/.kube/config
+    //   cat $KUBE_CONFIG > ~/.kube/config
     //   cp fastapi/values.yaml values.yml
     //   cat values.yml
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace dev
       sh """
+        export KUBECONFIG=KUBE_CONFIG
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace dev
       """
@@ -73,19 +74,20 @@ stages {
   }
   stage('Deploy Staging'){
     environment {
-    KUBECONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+    KUBE_CONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
     }
     steps {
       script {
             //   rm -Rf ~/.kube/
     //   mkdir ~/.kube/
     //   ls
-    //   cat $KUBECONFIG > ~/.kube/config
+    //   cat $KUBE_CONFIG > ~/.kube/config
     //   cp fastapi/values.yaml values.yml
     //   cat values.yml
     //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
     //   helm upgrade --install app fastapi --values=values.yml --namespace staging
       sh """
+        export KUBECONFIG=KUBE_CONFIG
         sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
         helm upgrade --install app fastapi --namespace staging
       """
@@ -94,7 +96,7 @@ stages {
   }
   stage('Deploy Prod'){
     environment {
-      KUBECONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
+      KUBE_CONFIG = credentials("config") // we retrieve  kubeconfig from secret file called config saved on jenkins
       }
       steps {
         // Create an Approval Button with a timeout of 15minutes.
@@ -106,12 +108,13 @@ stages {
         //   rm -Rf ~/.kube/
         //   mkdir ~/.kube/
         //   ls
-        //   cat $KUBECONFIG > ~/.kube/config
+        //   cat $KUBE_CONFIG > ~/.kube/config
         //   cp fastapi/values.yaml values.yml
         //   cat values.yml
         //   sed -i "s+tag.*+tag: ${DOCKER_TAG}+g" values.yml
         //   helm upgrade --install app fastapi --values=values.yml --namespace prod
           sh """
+            export KUBECONFIG=KUBE_CONFIG
             sed -i 's+tag:.*+tag: \\"${DOCKER_TAG}\\"+g' fastapi/values.yaml
             helm upgrade --install app fastapi --namespace prod
           """
